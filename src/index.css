@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html.font-sm {
+    font-size: 14px;
+  }
+  html.font-md {
+    font-size: 16px;
+  }
+  html.font-lg {
+    font-size: 18px;
+  }
+
+  html.high-contrast body {
+    background-color: #FFFFFF;
+    background-image: none;
+    color: #000000;
+  }
+
+  html.high-contrast .bg-white,
+  html.high-contrast .grad-box,
+  html.high-contrast .grad-box-teal,
+  html.high-contrast .grad-box-warm,
+  html.high-contrast .grad-box-soft,
+  html.high-contrast .grad-box-hero {
+    border-color: #000000 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: #F8FAFC;
+    background-image:
+      radial-gradient(circle at 10% 6%, rgba(99, 102, 241, 0.06), transparent 36%),
+      radial-gradient(circle at 90% 12%, rgba(236, 72, 153, 0.05), transparent 40%),
+      radial-gradient(circle at 50% 94%, rgba(245, 158, 11, 0.06), transparent 44%);
+    color: #0F172A;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .grad-box {
+    border: 1.5px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, rgba(79, 70, 229, 0.45), rgba(124, 58, 237, 0.42), rgba(236, 72, 153, 0.42), rgba(245, 158, 11, 0.42));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      -4px 6px 18px -4px rgba(79, 70, 229, 0.18),
+      4px 8px 20px -4px rgba(236, 72, 153, 0.16),
+      0 2px 8px -2px rgba(245, 158, 11, 0.12);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .grad-box-teal {
+    border: 1.5px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, rgba(16, 185, 129, 0.50), rgba(15, 118, 110, 0.45), rgba(79, 70, 229, 0.42));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      -4px 6px 18px -4px rgba(16, 185, 129, 0.18),
+      4px 8px 20px -4px rgba(79, 70, 229, 0.16),
+      0 2px 8px -2px rgba(15, 118, 110, 0.12);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .grad-box-warm {
+    border: 1.5px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, rgba(245, 158, 11, 0.52), rgba(224, 90, 43, 0.48), rgba(236, 72, 153, 0.46));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      -4px 6px 18px -4px rgba(245, 158, 11, 0.20),
+      4px 8px 20px -4px rgba(236, 72, 153, 0.18),
+      0 2px 8px -2px rgba(224, 90, 43, 0.14);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .grad-box-soft {
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(#ffffff, #ffffff),
+      linear-gradient(135deg, rgba(99, 102, 241, 0.35), rgba(236, 72, 153, 0.30), rgba(245, 158, 11, 0.35));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      -3px 4px 14px -3px rgba(99, 102, 241, 0.14),
+      3px 5px 14px -3px rgba(236, 72, 153, 0.12);
+  }
+
+  .grad-box-hero {
+    border: 1.5px solid transparent;
+    background-image:
+      linear-gradient(#1E1B4B, #1E1B4B),
+      linear-gradient(135deg, rgba(99, 102, 241, 0.70), rgba(236, 72, 153, 0.65), rgba(245, 158, 11, 0.70));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow:
+      -8px 12px 30px -6px rgba(79, 70, 229, 0.30),
+      8px 14px 32px -6px rgba(236, 72, 153, 0.26),
+      0 6px 18px -4px rgba(245, 158, 11, 0.22);
+  }
+
+  .grad-box-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      -6px 10px 26px -4px rgba(79, 70, 229, 0.26),
+      6px 12px 28px -4px rgba(236, 72, 153, 0.24),
+      0 4px 14px -2px rgba(245, 158, 11, 0.18);
+  }
+}
+
+/* Custom Leaflet container polish */
+.leaflet-container {
+  font-family: var(--font-body);
+  background-color: #F6EFE6;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid #E7D8C9;
+  box-shadow: 0 12px 28px -6px rgba(28, 18, 12, 0.16);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 220px;
+}
+
+.localroots-marker {
+  background: transparent;
+  border: none;
+}

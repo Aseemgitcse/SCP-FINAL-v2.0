@@ -1,0 +1,6 @@
+{
+  "name": "LocalRoots AI",
+  "description": "Hyperlocal Indian neighborhood business discovery, vendor storefront management, verification workflows, and market analytics portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
